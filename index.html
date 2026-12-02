@@ -11,14 +11,18 @@
 
 <script>
 console.log("hi")
-  let clicks = 0
-  document.getElementById("no")
-  .addEventListener("click", function(){
+  let clicks = 0;
+  let yes = 0;
+  let sizeN = 16;
+  let sizeY = 16;
+  document.getElementById("no").addEventListener("click", function(){
+    if (yes === 0) {
   clicks++;
-    console.log(clicks)
   document.getElementById("question").textContent = "pleeeeeeeeeeease? really??????? por favor?"
-
-    
+    }
+    console.log(clicks)
+    size += 7;
+    document.getElementById("yes").style.fontsize = size + "px.";
   });
   
   

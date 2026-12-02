@@ -9,6 +9,16 @@
 <button id = "yes"> yes :D </button>
 <button id = "no"> no :( </button>
 
+<div id="plans" style="display: none;">
+  <input type="date" id="day">
+  <input type="time" id="time">
+  <select id="place">
+    <option>Pizza place</option>
+    <option>Park</option>
+  </select>
+  <button id="confirm">Confirm</button>
+</div>
+   
 <script>
 console.log("hi")
   let clicks = 0;
@@ -32,7 +42,9 @@ console.log("hi")
     document.getElementById("question").textContent = "YAY! your nonchalance is legendary"
   
    setTimeout(function () {
-    console.log("2 seconds passed");
+    document.getElementById("plans").style.display = "block";
+    document.getElementById("yes").style.display = "none";
+    document.getElementById("no").style.display = "none"
   }, 2000);
     
   });

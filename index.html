@@ -12,11 +12,12 @@
 <script>
 console.log("hi")
   let clicks = 0;
-  let yes = 0;
+  let yess = 0;
   let sizeN = 16;
   let sizeY = 16;
+  
   document.getElementById("no").addEventListener("click", function(){
-    if (yes === 0) {
+    if (yess === 0) {
   clicks++;
   document.getElementById("question").textContent = "pleeeeeeeeeeease? really??????? por favor?"
     sizeY += 7;
@@ -24,7 +25,17 @@ console.log("hi")
     }
     console.log(clicks)
   });
+
+  document.getElementById("yes").addEventListener("click", function(){
+  yess = 1;
+
+    document.getElementById("question").textContent = "YAY! your nonchalance is legendary"
   
+   setTimeout(function () {
+    console.log("2 seconds passed");
+  }, 2000);
+    
+  });
   
 </script>
    

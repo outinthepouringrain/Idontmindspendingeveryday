@@ -5,7 +5,7 @@
   </head>
  <body>
 <h1 id="question">BIG D PLEASE GO OUT WITH ME</h1>
-<p> choose carefully :) </p>
+<p id = "knowledge"> choose carefully :) </p>
 <button id = "yes"> yes :D </button>
 <button id = "no"> no :( </button>
 
@@ -13,9 +13,14 @@
   <input type="date" id="day">
   <input type="time" id="time">
   <select id="place">
-    <option>Pizza place</option>
+    <option>Karaoke</option>
     <option>Park</option>
+    <option>Coffee</option>
+    <option>Skating Rink</option>
+    <option value="other">Other...</option>
   </select>
+<input type="text" id="note" placeholder="Your Idea?" style="display: none;">
+  
   <button id="confirm">Confirm</button>
 </div>
    
@@ -25,13 +30,15 @@ console.log("hi")
   let yess = 0;
   let sizeN = 16;
   let sizeY = 16;
+  let multiplier = 1
   
   document.getElementById("no").addEventListener("click", function(){
     if (yess === 0) {
   clicks++;
   document.getElementById("question").textContent = "pleeeeeeeeeeease? really??????? por favor?"
     sizeY += 7;
-    document.getElementById("yes").style.fontSize = sizeY + "px";
+    multiplier+= 0.75;
+    document.getElementById("yes").style.fontSize = (sizeY * multiplier + "px");
     }
     console.log(clicks)
   });
@@ -45,10 +52,16 @@ console.log("hi")
     document.getElementById("plans").style.display = "block";
     document.getElementById("yes").style.display = "none";
     document.getElementById("no").style.display = "none"
+    document.getElementById("knowledge").textContent = "Pick your time and date please :)))))"
   }, 2000);
-    
   });
-  
+    document.getElementById("place").addEventListener("change", function(){
+    if (this.value === "other") {
+    document.getElementById("note").style.display = "inline";
+  } else {
+    document.getElementById("note").style.display = "none";
+  }
+  });
 </script>
    
  </body>

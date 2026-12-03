@@ -45,9 +45,13 @@ font-family: "Montserrat", sans-serif;
   gap: 12px;
   justify-content: center;
 }
-
+@keyframes bounce{
+0%, 100% {transform: translateY(0);}
+50% {transform: translateY(-30px)};
+    
+}
+.celebrate { animation: bounce 0.5s 4; }
 </style>
-
 
     
 <title>My Page</title>
@@ -88,7 +92,7 @@ font-family: "Montserrat", sans-serif;
     if (yess === 0) {
   noBtn.style.position = "fixed";
   clicks++;
-  document.getElementById("question").textContent = "really??????? ts took a long time to make i suck ass at coding :("
+  document.getElementById("question").textContent = "really??????? ts took a long time to make i suck ass at coding"
   document.getElementById("pic").src = "sademoji.webp";
     sizeY += 7;
     multiplier+= 0.25;
@@ -116,7 +120,9 @@ let y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
     document.getElementById("no").style.display = "none"
     document.getElementById("knowledge").textContent = "Pick your time and date please :)))))"
   }, 2000);
+    document.getElementById("question").classList.add("celebrate");
   });
+ 
     document.getElementById("place").addEventListener("change", function(){
     if (this.value === "other") {
     document.getElementById("note").style.display = "inline";

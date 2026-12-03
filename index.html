@@ -2,9 +2,11 @@
 <html>
   <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 <style>
-h1 { font-size: clamp(28px, 8vw, 56px); }
+h1 { font-size: clamp(28px, 8vw, 56px); font-weight: normal}
 body{
 text-align: center;
 display: flex;
@@ -13,7 +15,7 @@ align-items: center;
 justify-content: center;
 min-height: 100vh;
 margin: 0;
-font-family: sans-serif;
+font-family:"DM Serif Text", serif;
 background: #a1a1a1;
 font-size: 40px
 }
@@ -30,11 +32,13 @@ button {
   transition: font-size 0.3s; }
 
 
-#yes { background: #6cd481; color: white; border: 3px solid #7ecc93; border-radius: 20px; }
-#no { background: #d46e6c; color: white; border: 3px solid #c77573; border-radius: 20px; }
-#confirm { background: #e6e3e3; color: black; border: none; border-radius: 20px; }
-#confirm { margin-top: 10px; }
+#yes { background: #6cd481; color: white; border: 3px solid #7ecc93; border-radius: 20px; position: relative; z-index: 2;}
+#no { background: #d46e6c; color: white; border: 3px solid #c77573; border-radius: 20px; z-index: 1;}
+#confirm { background: #e6e3e3; color: black; border: none; border-radius: 20px; margin-top: 10px; font-size: 24px; min-width: 150px;}
 #knowledge {font-size: 32px}
+button, input, select {
+font-family: "Montserrat", sans-serif;
+}
 #plans {
   flex-wrap: wrap;
   gap: 12px;
@@ -80,7 +84,7 @@ button {
   
   document.getElementById("no").addEventListener("click", function(){
     if (yess === 0) {
-  no.style.position = "fixed";
+  noBtn.style.position = "fixed";
   clicks++;
   document.getElementById("question").textContent = "pleeeeeeeeeeease? really??????? por favor?"
     sizeY += 7;

@@ -6,7 +6,6 @@
 <style>
 h1 { font-size: clamp(28px, 8vw, 56px); }
 body{
-#knowledge {font-size: 32px};
 text-align: center;
 display: flex;
 flex-direction: column;
@@ -17,11 +16,12 @@ margin: 0;
 font-family: sans-serif;
 background: #a1a1a1;
 font-size: 40px
+}
 input, select {
   font-size: 20px;
   padding: 8px 12px;
   border-radius: 10px;
-}
+
 }
 button { 
   font-size: 48px;
@@ -30,9 +30,17 @@ button {
   transition: font-size 0.3s; }
 
 
-#yes { background: #6cd481; color: white; border: #7ecc93; border-radius: 20px; }
-#no { background: #d46e6c; color: white; border: #c77573; border-radius: 20px; }
+#yes { background: #6cd481; color: white; border: 3px solid #7ecc93; border-radius: 20px; }
+#no { background: #d46e6c; color: white; border: 3px solid #c77573; border-radius: 20px; }
 #confirm { background: #e6e3e3; color: black; border: none; border-radius: 20px; }
+#confirm { margin-top: 10px; }
+#knowledge {font-size: 32px}
+#plans {
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
 </style>
 
 
@@ -108,7 +116,7 @@ for (let i = 0; i < 100; i++) {
     document.getElementById("question").textContent = "YAY! your nonchalance is legendary"
   
    setTimeout(function () {
-    document.getElementById("plans").style.display = "block";
+    document.getElementById("plans").style.display = "flex";
     document.getElementById("yes").style.display = "none";
     document.getElementById("no").style.display = "none"
     document.getElementById("knowledge").textContent = "Pick your time and date please :)))))"

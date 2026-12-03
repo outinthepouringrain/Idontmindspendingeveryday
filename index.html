@@ -132,14 +132,37 @@ let y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
   }
   });
   document.getElementById("confirm").addEventListener("click", function(){
-  document.getElementById("knowledge").textContent = "please screenshot this and dm me on instagram. I don't want to pay for an auto-email service"
+  let dayValue = document.getElementById("day").value;
+  let timeValue = document.getElementById("time").value;
+  let placeValue = document.getElementById("place").value;
+  if (placeValue === "other"){
+  placeValue = document.getElementById("note").value
+  }
+  fetch("https://api.web3forms.com/submit", {
+  method: "POST",
+  headers: { "Content-Type": "application/json", "Accept": "application/json" },
+  body: JSON.stringify({
+    access_key: "ac42ab57-cbe0-4229-bfd4-a572057d6fb8",
+    subject: "straight 4",
+    day: dayValue,
+    time: timeValue,
+    place: placeValue
+  })
+})
+.then(function (response) { return response.json(); })
+.then(function (result) {
+ if (result.success) {
+      document.getElementById("knowledge").textContent = "thank you!";
+  } else {
+    document.getElementById("knowledge").textContent = "smth went wrong";
+  }
+  console.log(result);
+});
   });
 </script>
    
  </body>
 </html>
-
-
 
 
 

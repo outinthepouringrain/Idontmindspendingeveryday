@@ -6,7 +6,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 <style>
-h1 { font-size: clamp(28px, 8vw, 56px); font-weight: normal}
+h1 {font-size: clamp(28px, 8vw, 56px); font-weight: normal;}
+#pic { max-width: 80%; max-height: 30vh; }
 body{
 text-align: center;
 display: flex;
@@ -52,6 +53,7 @@ font-family: "Montserrat", sans-serif;
 <title>My Page</title>
   </head>
  <body>
+<img id="pic" src="funnyemoji.webp" alt="funny">
 <h1 id="question">Winter hangout form???? its probably not winter</h1>
 <p id = "knowledge"> choose carefully :) </p>
 <button id = "yes"> yes :D </button>
@@ -87,6 +89,7 @@ font-family: "Montserrat", sans-serif;
   noBtn.style.position = "fixed";
   clicks++;
   document.getElementById("question").textContent = "really??????? ts took a long time to make i suck ass at coding :("
+  document.getElementById("pic").src = "sademoji.webp";
     sizeY += 7;
     multiplier+= 0.25;
    
@@ -104,7 +107,7 @@ let y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
 
   document.getElementById("yes").addEventListener("click", function(){
   yess = 1;
-
+    document.getElementById("pic").src = "funnyemoji.webp";
     document.getElementById("question").textContent = "YAY! your nonchalance is legendary"
   
    setTimeout(function () {
